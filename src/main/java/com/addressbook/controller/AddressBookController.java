@@ -1,7 +1,9 @@
 package com.addressbook.controller;
+
 import com.addressbook.model.Contact;
 import com.addressbook.service.AddressBookService;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
@@ -15,12 +17,21 @@ public class AddressBookController {
     }
 
     @PostMapping("/contact")
-    public Contact addContact(@RequestBody Contact person) {
-        return service.addContact(person);
+    public Contact addContact(@RequestBody Contact contact) {
+        return service.addContact(contact);
     }
 
     @GetMapping("/contacts")
     public List<Contact> getContacts() {
         return service.getContacts();
+    }
+
+    // UC3 Edit Contact
+    @PutMapping("/contact/{firstName}")
+    public Contact editContact(
+            @PathVariable String firstName,
+            @RequestBody Contact updatedContact) {
+
+        return service.editContact(firstName, updatedContact);
     }
 }
