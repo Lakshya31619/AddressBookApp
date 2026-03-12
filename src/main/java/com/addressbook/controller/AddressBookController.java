@@ -34,4 +34,17 @@ public class AddressBookController {
 
         return service.editContact(firstName, updatedContact);
     }
+
+    // UC4
+    @DeleteMapping("/contact/{firstName}")
+    public String deleteContact(@PathVariable String firstName) {
+
+        boolean deleted = service.deleteContact(firstName);
+
+        if (deleted) {
+            return "Contact deleted successfully";
+        } else {
+            return "Contact not found";
+        }
+    }
 }

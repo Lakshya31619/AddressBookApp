@@ -40,4 +40,17 @@ public class AddressBookService {
 
         return null;
     }
+
+    // UC4 Feature
+    public boolean deleteContact(String firstName) {
+
+        for (Contact contact : contacts) {
+            if (contact.getFirstName().equalsIgnoreCase(firstName)) {
+                contacts.remove(contact);
+                return true;
+            }
+        }
+
+        return false;
+    }
 }
