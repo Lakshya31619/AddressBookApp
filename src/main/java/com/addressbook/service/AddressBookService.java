@@ -9,6 +9,7 @@ import java.util.List;
 @Service
 public class AddressBookService {
 
+    //UC5 Feature
     private final List<Contact> contacts = new ArrayList<>();
 
     public Contact addContact(Contact contact) {
