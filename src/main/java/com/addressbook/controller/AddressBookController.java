@@ -1,4 +1,5 @@
 package com.addressbook.controller;
+
 import com.addressbook.model.Contact;
 import com.addressbook.service.AddressBookService;
 import org.springframework.web.bind.annotation.*;
@@ -14,37 +15,57 @@ public class AddressBookController {
         this.service = service;
     }
 
-    // UC6
+    // UC6 - Create AddressBook
     @PostMapping("/create/{name}")
     public String createAddressBook(@PathVariable String name) {
         return service.createAddressBook(name);
     }
 
-    // UC5 
+    // UC5 + Duplicate Check
     @PostMapping("/{bookName}/contact")
-    public Contact addContact(
+    public String addContact(
             @PathVariable String bookName,
             @RequestBody Contact contact) {
 
-        return service.addContact(bookName, contact);
+        Contact savedContact = service.addContact(bookName, contact);
+
+        if (savedContact == null) {
+            return "Duplicate contact OR AddressBook not found";
+        }
+
+        return "Contact added successfully";
     }
 
+    // Get all contacts
     @GetMapping("/{bookName}/contacts")
-    public List<Contact> getContacts(@PathVariable String bookName) {
-        return service.getContacts(bookName);
+    public Object getContacts(@PathVariable String bookName) {
+
+        List<Contact> contacts = service.getContacts(bookName);
+
+        if (contacts == null) {
+            return "AddressBook not found";
+        }
+
+        return contacts;
     }
 
-    // UC3
+    // UC3 - Edit Contact
     @PutMapping("/{bookName}/contact/{firstName}")
-    public Contact editContact(
+    public Object editContact(
             @PathVariable String bookName,
             @PathVariable String firstName,
             @RequestBody Contact updatedContact) {
 
-        return service.editContact(bookName, firstName, updatedContact);
+        Contact edited = service.editContact(bookName, firstName, updatedContact);
+
+        if (edited == null) {
+            return "Contact or AddressBook not found";
+        }
+
+        return edited;
     }
 
-    // UC4
+    // UC4 - Delete Contact
     @DeleteMapping("/{bookName}/contact/{firstName}")
     public String deleteContact(
             @PathVariable String bookName,
@@ -55,7 +76,7 @@ public class AddressBookController {
         if (deleted) {
             return "Contact deleted successfully";
         } else {
-            return "Contact not found";
+            return "Contact or AddressBook not found";
         }
     }
 }

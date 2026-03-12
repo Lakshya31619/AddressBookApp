@@ -1,7 +1,9 @@
 package com.addressbook.service;
+
 import com.addressbook.model.AddressBook;
 import com.addressbook.model.Contact;
 import org.springframework.stereotype.Service;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -9,9 +11,10 @@ import java.util.Map;
 @Service
 public class AddressBookService {
 
-    // UC6
+    // UC6: Maintain multiple AddressBooks
     private final Map<String, AddressBook> addressBooks = new HashMap<>();
 
+    // Create AddressBook
     public String createAddressBook(String name) {
 
         if (addressBooks.containsKey(name)) {
@@ -22,7 +25,7 @@ public class AddressBookService {
         return "AddressBook created successfully";
     }
 
-    // UC5
+    // UC5 + Duplicate Check
     public Contact addContact(String bookName, Contact contact) {
 
         AddressBook book = addressBooks.get(bookName);
@@ -31,10 +34,21 @@ public class AddressBookService {
             return null;
         }
 
-        book.getContacts().add(contact);
+        List<Contact> contacts = book.getContacts();
+
+        // Duplicate check using Java Streams
+        boolean duplicate = contacts.stream()
+                .anyMatch(c -> c.equals(contact));
+
+        if (duplicate) {
+            return null;
+        }
+
+        contacts.add(contact);
         return contact;
     }
 
+    // Get all contacts
     public List<Contact> getContacts(String bookName) {
 
         AddressBook book = addressBooks.get(bookName);
@@ -46,7 +60,7 @@ public class AddressBookService {
         return book.getContacts();
     }
 
-    // UC3
+    // UC3: Edit contact
     public Contact editContact(String bookName, String firstName, Contact updatedContact) {
 
         AddressBook book = addressBooks.get(bookName);
@@ -56,6 +70,7 @@ public class AddressBookService {
         }
 
         for (Contact contact : book.getContacts()) {
+
             if (contact.getFirstName().equalsIgnoreCase(firstName)) {
 
                 contact.setLastName(updatedContact.getLastName());
@@ -73,7 +88,7 @@ public class AddressBookService {
         return null;
     }
 
-    // UC4
+    // UC4: Delete contact
     public boolean deleteContact(String bookName, String firstName) {
 
         AddressBook book = addressBooks.get(bookName);
@@ -82,13 +97,8 @@ public class AddressBookService {
             return false;
         }
 
-        for (Contact contact : book.getContacts()) {
-            if (contact.getFirstName().equalsIgnoreCase(firstName)) {
-                book.getContacts().remove(contact);
-                return true;
-            }
-        }
-
-        return false;
+        return book.getContacts()
+                .removeIf(contact ->
+                        contact.getFirstName().equalsIgnoreCase(firstName));
     }
 }

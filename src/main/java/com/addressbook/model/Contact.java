@@ -1,4 +1,5 @@
 package com.addressbook.model;
+import java.util.Objects;
 
 public class Contact {
 
@@ -11,10 +12,7 @@ public class Contact {
     private String phoneNumber;
     private String email;
 
-    // Default Constructor
     public Contact() {}
-
-    // Getters and Setters
 
     public String getFirstName() {
         return firstName;
@@ -78,5 +76,18 @@ public class Contact {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Contact contact = (Contact) obj;
+        return firstName.equalsIgnoreCase(contact.firstName) &&
+               lastName.equalsIgnoreCase(contact.lastName);
+    }
+    @Override
+    public int hashCode() {
+        return Objects.hash(firstName.toLowerCase(), lastName.toLowerCase());
     }
 }
